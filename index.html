@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPAS AI應用規劃師｜初級・中級 全方位備考系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">iPAS</div>
+        <div class="brand-text">
+          <h1>AI 應用規劃師</h1>
+          <p>初級・中級 2027 備考中樞</p>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="關閉選單">✕</button>
+      </div>
+
+      <nav class="nav-list" id="mainNav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">學習總覽</span>
+        </button>
+        <button class="nav-item" data-view="glossary">
+          <span class="nav-icon">📖</span>
+          <span class="nav-label">專有名詞白話百科</span>
+          <span class="nav-pill" id="navGlossaryCount">0</span>
+        </button>
+        <button class="nav-item" data-view="official">
+          <span class="nav-icon">📜</span>
+          <span class="nav-label">歷屆考古題練習</span>
+          <span class="nav-pill" id="navOfficialCount">950</span>
+        </button>
+        <button class="nav-item" data-view="mock">
+          <span class="nav-icon">🚀</span>
+          <span class="nav-label">300題模擬特訓</span>
+          <span class="nav-pill" id="navMockCount">1500</span>
+        </button>
+        <button class="nav-item" data-view="mistakes">
+          <span class="nav-icon">🔥</span>
+          <span class="nav-label">錯題本與智慧複習</span>
+          <span class="nav-pill danger" id="navMistakeCount">0</span>
+        </button>
+        <button class="nav-item" data-view="notes">
+          <span class="nav-icon">🖍️</span>
+          <span class="nav-label">畫線、筆記與收藏</span>
+          <span class="nav-pill accent" id="navNotesCount">0</span>
+        </button>
+        <button class="nav-item" data-view="schedule">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">備考進度規劃表</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">☁️</span>
+          <span class="nav-label">雲端同步與設定</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-countdown" id="sidebarCountdown"></div>
+        <div class="sidebar-tools">
+          <button class="tool-chip" id="themeToggleBtn" title="切換深淺色主題">🌙 護眼模式</button>
+          <button class="tool-chip" id="fontToggleBtn" title="切換字體大小">A+ 字體</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="開啟選單">☰</button>
+        <div class="topbar-title-group">
+          <h2 id="viewTitle">學習總覽</h2>
+          <span class="topbar-subtitle" id="viewSubtitle">iPAS 經濟部產業人才能力鑑定｜官方歷屆真題 × 白話名詞 × 1,500 模擬題</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="hl-hint-badge" title="選取任何題幹、解析或名詞文字即可彈出螢光筆與畫線工具列">
+            🖍️ 選取文字即可畫線標記
+          </div>
+          <button class="sync-pill" id="cloudSyncPill" title="點擊立即雙向雲端同步，或設定跨電腦自動同步">☁️ 設定雲端同步</button>
+          <button class="btn btn-primary btn-sm" id="quickResumeBtn" style="display:none;">▶ 接續上次複習</button>
+        </div>
+      </header>
+
+      <main class="content-area" id="contentArea">
+        <!-- Dynamic views rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Text Highlighter Popover -->
+  <div class="hl-toolbar" id="hlToolbar" role="toolbar" aria-label="畫線與螢光筆工具列">
+    <button class="hl-btn hl-yellow" data-hl-color="yellow" title="黃色重點螢光">黃</button>
+    <button class="hl-btn hl-green" data-hl-color="green" title="綠色核心觀念">綠</button>
+    <button class="hl-btn hl-pink" data-hl-color="pink" title="粉色易錯陷阱">粉</button>
+    <button class="hl-btn hl-underline" data-hl-color="underline" title="藍色重點畫線"><u>線</u></button>
+    <span class="hl-sep"></span>
+    <button class="hl-btn hl-clear" data-hl-color="clear" title="清除此處畫線">✕</button>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="modal-overlay" id="imgLightbox" style="display:none;">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="closeLightboxBtn">✕ 關閉</button>
+      <img id="lightboxImg" src="" alt="官方試題附圖放大檢視" />
+    </div>
+  </div>
+
+  <!-- Glossary Quick-Peek Modal (when clicking a term tag inside a question) -->
+  <div class="modal-overlay" id="termModal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="termModalTitle">專有名詞白話解析</h3>
+        <button class="icon-btn" id="closeTermModalBtn">✕</button>
+      </div>
+      <div class="modal-body" id="termModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Data Bundles (loaded via script tags so file:// double-click works offline with ZERO CORS issues!) -->
+  <script src="data/schedule.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/official_questions.js"></script>
+  <script src="data/mock_L11.js"></script>
+  <script src="data/mock_L12.js"></script>
+  <script src="data/mock_L21.js"></script>
+  <script src="data/mock_L22.js"></script>
+  <script src="data/mock_L23.js"></script>
+
+  <!-- App Modules -->
+  <script src="js/storage.js"></script>
+  <script src="js/cloud-sync.js"></script>
+  <script src="js/highlighter.js"></script>
+  <script src="js/ai-tutor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
